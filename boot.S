@@ -30,6 +30,17 @@ _start:
     mov sp, x0
     mov fp, #0 // Clear frame pointer
 
+    // --- Zero .bss ---
+    ldr x0, =__bss_start      // x0 = current address
+    ldr x1, =__bss_end        // x1 = end address
+
+zero_bss:
+    cmp x0, x1
+    b.hs done_zero_bss        // if x0 >= x1, done
+    str xzr, [x0], #8         // store 8 zero bytes, x0 += 8
+    b zero_bss
+
+done_zero_bss:
     bl kmain
 
 hang:
