@@ -24,4 +24,7 @@ SECTIONS
         . = ALIGN(16);
         __bss_end = .;
     }
+    . = ALIGN(16);
+    __kernel_end = .;
+
 }

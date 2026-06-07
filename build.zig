@@ -19,6 +19,7 @@ pub fn build(b: *std.Build) void {
     });
 
     kernel.root_module.addAssemblyFile(b.path("boot.S"));
+    kernel.root_module.addAssemblyFile(b.path("exception.S"));
     kernel.setLinkerScript(b.path("linker.ld"));
 
     b.installArtifact(kernel);
