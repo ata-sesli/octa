@@ -59,3 +59,12 @@ pub fn copy(dst: [*]u8, src: [*]const u8, len: usize) void {
 pub fn reset() void {
     heap_next = heap_start;
 }
+pub fn currentEnd() usize {
+    return heap_next;
+}
+pub fn heapStart() usize {
+    return heap_start;
+}
+pub fn heapEnd() usize {
+    return heap_end;
+}

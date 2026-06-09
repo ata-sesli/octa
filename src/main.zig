@@ -5,7 +5,9 @@ extern var __kernel_end: u8;
 const uart = @import("uart.zig");
 const std = @import("std");
 const memory = @import("memory.zig");
+const tests = @import("tests.zig");
 const exceptions = @import("exceptions.zig");
+const frame = @import("frame.zig");
 
 comptime {
     _ = exceptions;
@@ -14,7 +16,7 @@ comptime {
 const panic_mod = @import("panic.zig");
 pub const panic = panic_mod.panic;
 
-export fn kmain() callconv(.c) noreturn{
+export fn kmain() callconv(.c) noreturn {
     uart.puts("Hello from octa, the famous new kernel! \n");
     uart.puts("UART base = ");
     uart.putHex(0x0900_0000);
@@ -33,25 +35,9 @@ export fn kmain() callconv(.c) noreturn{
     uart.puts("\n");
     memory.init();
     memory.dump();
-    uart.puts("before allocate\n");  
-    const a = memory.allocate(2, 16) orelse panic_mod.fatal("alloc a failed");
-    uart.puts("a.len = ");
-    uart.putHex(a.len);
-    uart.puts("\n");
-    uart.puts("before bad write\n");
-    const index: usize = 2;
-    a[index] = 0;
-    uart.puts("after bad write\n");
-    const b = memory.allocate(128, 16) orelse {
-        panic_mod.fatal("alloc b failed");
-    };
-    uart.puts("alloc a = ");
-    uart.putHex(@intFromPtr(a.ptr));
-    uart.puts("\n");
-    uart.puts("alloc b = ");
-    uart.putHex(@intFromPtr(b.ptr));
-    uart.puts("\n");
-    memory.dump();
+    frame.init(0x4000_0000,0x4800_0000);
+    frame.dump();
+    tests.run();
     while (true) {
         asm volatile ("wfe");
     }
@@ -64,6 +50,5 @@ fn currentEL() usize {
         \\lsr %[value], %[value], #2
         : [value] "=r" (value),
     );
-
     return value;
 }
