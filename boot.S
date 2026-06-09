@@ -1,14 +1,15 @@
 /*
- * lrOS boot code
+ * octa boot code
  *
  * Assumes QEMU starts us in EL1.
- * Disables the MMU and caches, sets up the stack, and calls the Rust kernel.
+ * Disables the MMU and caches, sets up the stack, and calls the Zig kernel.
  */
 
 .section ".text.boot"
 .global _start
 .extern exception_vectors
 _start:
+    mov x20, x0
     // --- Disable MMU and Caches ---
     // Read the System Control Register for EL1.
     mrs x0, sctlr_el1
@@ -48,6 +49,7 @@ zero_bss:
     b zero_bss
 
 done_zero_bss:
+    mov x0, x20
     bl kmain
 
 hang:

@@ -16,8 +16,11 @@ comptime {
 const panic_mod = @import("panic.zig");
 pub const panic = panic_mod.panic;
 
-export fn kmain() callconv(.c) noreturn {
+export fn kmain(dtb_ptr: usize) callconv(.c) noreturn {
     uart.puts("Hello from octa, the famous new kernel! \n");
+    uart.puts("dtb_ptr = ");
+    uart.putHex(dtb_ptr);
+    uart.puts("\n");
     uart.puts("UART base = ");
     uart.putHex(0x0900_0000);
     uart.puts("\n");
