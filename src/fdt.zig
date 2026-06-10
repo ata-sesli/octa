@@ -156,16 +156,6 @@ pub fn findMemory(dtb_addr: usize, start_out: *usize, size_out: *usize) bool {
                     uart.puts("FDT prop name outside totalsize\n");
                     return false;
                 }
-                if (in_memory_node) {
-                    uart.puts("FDT memory prop: ");
-                    const prop_len = cstrLen(base, prop_name_addr, totalsize);
-                    if (prop_len == 0 and base[prop_name_addr] != 0) {
-                        uart.puts("bad prop name\n");
-                        return false;
-                    }
-                    uart.puts(base[prop_name_addr .. prop_name_addr + prop_len]);
-                    uart.puts("\n");
-                }
                 if (in_memory_node and cstrEq(base, prop_name_addr, "reg")) {
                     if (len < 16) return false;
 

@@ -38,10 +38,6 @@ export fn kmain(dtb_ptr: usize) callconv(.c) noreturn {
     uart.puts("\n");
 
     const dtb_addr: usize = if (dtb_ptr != 0) dtb_ptr else 0x47f0_0000;
-    uart.puts("dtb_addr = ");
-    uart.putHex(dtb_addr);
-    uart.puts("\n");
-    fdt.dumpHeader(dtb_addr);
 
     var mem_start: usize = 0;
     var mem_size: usize = 0;
